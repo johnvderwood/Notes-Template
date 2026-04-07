@@ -1,33 +1,34 @@
-\usepackage{fontspec}
-\usepackage{float}
-\usepackage[T1]{fontenc}
-\usepackage[english]{babel}
-\usepackage{amsmath,amssymb,amsthm} %amssymb loads amsfonts
-\usepackage{enumitem}
-\usepackage[dvipsnames]{xcolor}
-%\newcommand{\shortnumbering}{true}
-%\newcommand{\CRC}{\operatorname{CRC(d,n)}}
-\newcommand{\CRC}{\overline{\mathfrak{C}\mathfrak{B}_d(n)}}
-\newcommand{\CRCo}{\mathfrak{C}\mathfrak{B}_d(n)}
-\usepackage[margin=1.5in]{geometry}
-\usepackage{color}
-\usepackage[destlabel=true]{hyperref}
-\usepackage{bm}
-\usepackage{graphicx}
-\usepackage{xpatch}
-\usepackage{titletoc}
-\usepackage{setspace}
-\usepackage{tikz}\usetikzlibrary{shapes.misc}
-\usepackage{tcolorbox}
-\usepackage{pgfplots}
+\RequirePackage{fontspec}
+\RequirePackage{float}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[english]{babel}
+\RequirePackage{amsmath,amssymb,amsthm} %amssymb loads amsfonts
+\RequirePackage{enumitem}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage[margin=1.5in]{geometry}
+\RequirePackage{color}
+\RequirePackage[destlabel=true]{hyperref}
+\RequirePackage{bm}
+\RequirePackage{graphicx}
+\RequirePackage{xpatch}
+\RequirePackage{setspace}
+\RequirePackage{tikz}\usetikzlibrary{shapes.misc}
+\RequirePackage{tcolorbox}
+\RequirePackage{pgfplots}
 \usetikzlibrary{decorations.markings}
 \usetikzlibrary{decorations.pathreplacing}
-\usepackage{array}
-\usepackage{cancel}
-\usepackage[object=vectorian]{pgfornament}
+\RequirePackage{array}
+\RequirePackage{cancel}
+\RequirePackage[object=vectorian]{pgfornament}
 \usepgfplotslibrary{fillbetween}
-\usepackage{titlesec}
-\usepackage{soul}
+\RequirePackage{titlesec}
+\RequirePackage{soul}
+\RequirePackage{tocloft}
+\RequirePackage{fancyvrb}
+
+
+
+
 
 %jetbrains font
 \newfontfamily{\jetbrainsfont}{jetbrainsfont}[
@@ -38,25 +39,11 @@
 ]
 
 
-%centering section titls
-\newcommand\titlebar{%
-\tikz[baseline,trim left=3.1cm,trim right=3cm] {
-    \fill [gray!25] (2.5cm,-1ex) rectangle (\textwidth+3.1cm,2.5ex);
-    \node [
-        fill=gray!60!white,
-        anchor= base east,
-        rounded rectangle,
-        minimum height=3.5ex] at (3cm,0) {
-        \textbf{\thesection.}
-    };
-}%
-}
-\titleformat{\section}{\bfseries\jetbrainsfont\Large}{\titlebar}{0.1cm}{}
-\renewcommand*{\thesection}{\arabic{section}}
 
 %i hate errors
 \hbadness=99999
 \vbadness=99999
+
 
 
 
@@ -73,7 +60,7 @@
     \hspace{\fill}
     \par\nointerlineskip \vspace{.5\baselineskip} 
   }
-%fancy h-rules
+%fancy h-rules to end sections
 
 \pgfplotsset{every linear axis/.append style={axis lines=middle, axis line style={latex-latex}}}
 
@@ -98,10 +85,10 @@
         \pgfpathlineto{\pgfpoint{\pgfdecoratedinputsegmentlength}{\pgfdecoratedcontourdistance}}%
     }   
 }
-%rough contours 
+%rough contours for following graphs slightly offset
 
 
-\title{Simplifying Rational Expressions}
+
 
 
 \setcounter{tocdepth}{5}
@@ -115,21 +102,6 @@
 \hypersetup{pdfborder=0 0 0}
 %eliminates red border on hyperlinks%
 
-\titleformat{\subsection}{\jetbrainsfont\bfseries}{}{0em}{\textbf{\underline{\thesubsection}}  }
-%affected the typesetting of subsections%
-
-\makeatletter
-\def\subsubsection{\@startsection{subsubsection}{2}%
-  \z@{.5\linespacing\@plus.7\linespacing}{.3\linespacing}%
-  {\normalfont\bfseries}}
-\makeatother
-%affected the typesetting of subsubsections%
-
-\makeatletter
-\def\paragraph{\@startsection{paragraph}{2}%
-  \z@{.5\linespacing\@plus.7\linespacing}{.3\linespacing}%
-  {\normalfont\bfseries}}
-\makeatother
 
 \newcommand{\HHD}{\mathcal{H}_{\mathcal{D}}}
 \newcommand{\HHE}{\mathcal{H}_{\mathcal{E}}}
@@ -159,6 +131,7 @@
 \newcommand{\ddx}{\frac{d}{dx}}
 \newcommand{\under}[1]{\underline{\smash{\textbf{#1}}}}
 \newcommand{\ds}{\displaystyle}
+\newcommand{\defeq}{\overset{\mathrm{def}}{=\joinrel=}}
 \newtcolorbox{acolorbox}[3][]{
   colframe = #2!50,
   colback  = #2!10,
@@ -166,14 +139,15 @@
   title    = {#3},
   #1,
 }
-%various math symbols, mostly from Richter%
-
 \newenvironment{pf}{\proofy}{\qed}{\dsp}
 \newcommand{\proofy}{\underline{\textbf{{Proof}}}: \ }
-%proof environment code%
-
 \renewcommand{\sp}{\vspace{0.1in}}
+%various math symbols, useful commands mostly from Richter%
 
+
+
+
+%counters (used in below commands)%
 \newcounter{defnnumber}
 \newcounter{ntnumber}
 \newcounter{thmnumber}
@@ -183,9 +157,9 @@
 \newcounter{addxnumber}
 \newcounter{sectionnumber}
 \newcounter{itemctr}[section]
-%counters%
-\newcommand{\defeq}{\overset{\mathrm{def}}{=\joinrel=}}
 
+
+%underline/bold theorems, defns, ex's, etc. & create labels%
 \newcommand{\sectioner}[1]{
 \addtocounter{sectionnumber}{1}{\noindent \fbox{{\textbf{\jetbrainsfont{\Alph{sectionnumber}}. \jetbrainsfont{#1}}}}} }
 
@@ -211,32 +185,53 @@ coltitle=blue!20!black,title=\ub{{Definition \thesection.\theitemctr}}:] {#1}\la
 \newcommand{\pc}[1]{\addtocounter{itemctr}{1}\begin{acolorbox}{yellow}{\ub{Procedure \thesection.\theitemctr}:} {#1}\label{pc\thesection.\theitemctr}\end{acolorbox}}
 
 \newcommand{\addxrule}[1]{\addtocounter{itemctr}{1}\begin{acolorbox}{yellow}{\ub{Integration Rule \thesection.\theitemctr}:}\noindent{#1}\label{addx\thesection.\theitemctr}\end{acolorbox}}
-%underline/bold theorems, defns, ex's, etc. & create labels%
 
 
 
-\makeatletter
-\def\@tocline#1#2#3#4#5#6#7{\relax
-  \ifnum #1>\c@tocdepth % then omit
-  \else
-    \par \addpenalty\@secpenalty\addvspace{#2}%
-    \begingroup \hyphenpenalty\@M
-    \@ifempty{#4}{%
-      \@tempdima\csname r@tocindent\number#1\endcsname\relax
-    }{%
-      \@tempdima#4\relax
-    }%
-    \parindent\z@ \leftskip#3\relax \advance\leftskip\@tempdima\relax
-    \rightskip\@pnumwidth plus4em \parfillskip-\@pnumwidth
-    #5\leavevmode\hskip-\@tempdima
-      \ifcase #1
-       \or\or \hskip 0.5em \or \hskip 1.5em \else \hskip 3em \fi%
-      #6\nobreak\relax
-    \dotfill\hbox to\@pnumwidth{\@tocpagenum{#7}}\par% <---- \dotfill -> \hfill
-    \nobreak
-    \endgroup
-  \fi}
-\makeatother
-%made indents in toc%
 
+%this compatibility setting is necessary for some random stuff
 \pgfplotsset{compat=1.18,width=10cm}
+
+
+
+
+%jetbrains fonts in toc
+\renewcommand{\cftsecfont}{\bfseries \large\jetbrainsfont}
+\renewcommand{\cftsubsecfont}{\large\jetbrainsfont}
+\renewcommand{\cftsubsubsecfont}{\large \jetbrainsfont}
+\renewcommand{\cftsecpagefont}{\jetbrainsfont}
+\renewcommand{\cftsubsecpagefont}{\jetbrainsfont}
+\renewcommand{\cftsubsubsecpagefont}{\jetbrainsfont}
+
+%toc indent alignment with numbers
+\setlength{\cftsecnumwidth}{2em}
+\setlength{\cftsubsecnumwidth}{3em}
+\setlength{\cftsubsubsecnumwidth}{4.5em}
+
+%fancy section headers
+\newcommand\titlebar{%
+\tikz[baseline,trim left=3.1cm,trim right=3cm] {
+    \fill [gray!25] (2.5cm,-1ex) rectangle (\textwidth+3.1cm,2.5ex);
+    \node [
+        fill=black!100!white,
+        anchor= base east,
+        rounded rectangle,
+        minimum height=3.5ex] at (3cm,0.03cm) {
+        \textbf{\color{white}\thesection.}
+    };
+}%
+}
+\titleformat{\section}{\bfseries\jetbrainsfont\Large}{\titlebar }{0.1cm}{\hspace{0em} }
+\renewcommand*{\thesection}{\arabic{section}}
+
+
+%making stylized subsections and subsubsections
+\titleformat{\subsection}{\large\jetbrainsfont\bfseries}{}{0em}{\textbf{\underline{\thesubsection}}  }
+\titleformat{\subsubsection}{\large\jetbrainsfont\bfseries}{}{0em}{\textbf{\underline{\thesubsubsection}}  }
+
+%adding dot after section in toc and dotsfill
+\renewcommand{\cftsecpresnum}{}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
+
